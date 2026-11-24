@@ -22,4 +22,17 @@ for f in /etc/modules.d/*ath11k* /etc/modules.d/*-mac80211 /etc/modules.d/*-cfg8
 	[ -e "$f" ] && mv "$f" "$f.disabled"
 done
 
+# In OpenWrt, kmodloader reads blacklists strictly from /etc/modules.conf,
+# while /etc/modules.d/* are treated as module load requests.
+cat << 'EOF' > /etc/modules.conf
+blacklist ath11k
+blacklist ath11k_ahb
+blacklist ath11k_pci
+blacklist mac80211
+blacklist cfg80211
+blacklist qca_nss_wifi_meshmgr
+EOF
+
+rm -f /etc/modules.d/99-block-wifi
+
 exit 0
