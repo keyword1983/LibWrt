@@ -210,9 +210,13 @@ uci commit minidlna 2>/dev/null || true
 # Patch /etc/init.d/minidlna so every restart automatically carries -R incremental rescan parameter
 sed -i 's/procd_append_param command -S -f/procd_append_param command -S -R -f/' /etc/init.d/minidlna 2>/dev/null || true
 
-# Safe crontab scheduled reboot (stop services & umount -l /mnt/sda2 before reboot)
+# Safe crontab scheduled reboot (once a month on the 1st at 04:30; stops services & umount -l /mnt/sda2 before reboot)
 mkdir -p /etc/crontabs
-echo '0 3 * * 1,3,5 /etc/init.d/minidlna stop 2>/dev/null; /etc/init.d/alist stop 2>/dev/null; /etc/init.d/filebrowser stop 2>/dev/null; sync; umount -l /mnt/sda2 2>/dev/null; reboot' > /etc/crontabs/root
+cat << 'EOF' > /etc/crontabs/root
+30 4 1 * * /etc/init.d/minidlna stop 2>/dev/null; /etc/init.d/alist stop 2>/dev/null; /etc/init.d/filebrowser stop 2>/dev/null; sync; umount -l /mnt/sda2 2>/dev/null; reboot
+0 4 * * * sync && echo 3 > /proc/sys/vm/drop_caches
+15 4 * * * rm -rf /tmp/alist* /tmp/filebrowser* /tmp/*.log 2>/dev/null
+EOF
 /etc/init.d/cron restart 2>/dev/null || true
 
 # Configure Dnsmasq to forward DNS queries to AdGuard Home (127.0.0.1#55) with strict-order fallback (168.95.1.1, 8.8.8.8) and high concurrency (1000)
