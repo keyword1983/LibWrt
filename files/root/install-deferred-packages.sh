@@ -72,16 +72,16 @@ if os.path.exists(config_path):
     name: AdAway Default Blocklist
     id: 2
   - enabled: true
-    url: https://anti-ad.net/easylist.txt
-    name: anti-AD Filter (亞洲/台灣網頁廣告防護)
+    url: https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-adguard.txt
+    name: anti-AD Filter (DNS 專用版)
     id: 4
   - enabled: true
     url: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt
     name: AWAvenue 秋風廣告規則 (移動端開屏與應用推薦防護)
     id: 5
   - enabled: true
-    url: https://raw.githubusercontent.com/jdlingyu/ad-wars/master/hosts
-    name: 大聖淨網 (小說漫畫彈窗與推薦防護)
+    url: https://small.oisd.nl
+    name: OISD Blocklist Basic (零誤殺全能防護)
     id: 6
   - enabled: true
     url: https://adguardteam.github.io/HostlistsRegistry/assets/filter_11.txt
@@ -92,6 +92,8 @@ if os.path.exists(config_path):
     name: AdGuard DNS filter (基礎防護)
     id: 8"""
     new_user_rules = """user_rules:
+  - '@@||graph.instagram.com^'
+  - '@@||gvt2.com^'
   - '||googleads.g.doubleclick.net^'
   - '||pagead2.googlesyndication.com^'
   - '||adservice.google.com^'
