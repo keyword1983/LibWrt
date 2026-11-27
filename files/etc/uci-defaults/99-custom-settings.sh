@@ -254,6 +254,12 @@ bind_static_host "OPPO-Reno11-Pro-5G" "b2:f0:78:4f:bd:8c" "192.168.1.158"
 /etc/init.d/game_dscp enable 2>/dev/null || true
 /etc/init.d/game_dscp restart 2>/dev/null || true
 
+# Suppress Tailscale verbose stderr log flooding into logread
+if [ -f "/etc/config/tailscale" ]; then
+    uci set tailscale.settings.log_stderr='0' 2>/dev/null || true
+    uci commit tailscale 2>/dev/null || true
+fi
+
 # Apply all network commits
 uci commit dhcp 2>/dev/null || true
 uci commit network

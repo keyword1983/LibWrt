@@ -15,4 +15,7 @@ if ! nft list table inet game_dscp_table >/dev/null 2>&1; then
     /etc/init.d/game_dscp start 2>/dev/null || true
 fi
 
+# Set Seagate external drive standby timer to 15 mins (180 * 5s)
+smartctl -d sat -s standby,180 /dev/sda >/dev/null 2>&1 || true
+
 exit 0
