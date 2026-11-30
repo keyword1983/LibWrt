@@ -141,6 +141,7 @@ if os.path.exists(config_path):
     content = re.sub(r'cache_size: \d+', 'cache_size: 16777216', content)
     content = re.sub(r'cache_ttl_min: \d+', 'cache_ttl_min: 1800', content)
     content = re.sub(r'cache_optimistic: \w+', 'cache_optimistic: true', content)
+    content = re.sub(r'(querylog:\s+.*?interval:\s+)\S+', r'\g<1>12h', content, flags=re.DOTALL)
     with open(config_path, "w", encoding="utf-8") as f:
         f.write(content)
 EOF
